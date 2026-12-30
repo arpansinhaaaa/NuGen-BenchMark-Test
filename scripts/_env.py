@@ -21,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = REPO_ROOT / ".env.local"
 BUILD_LOG = REPO_ROOT / "BUILD_LOG.md"
 API_BASE = os.environ.get("NUGEN_API_BASE", "https://api.nugen.in")
+USER_AGENT = "nugen-devrel-expert/1.0"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -136,7 +137,11 @@ def api_request(
         if clean:
             url += "?" + urllib.parse.urlencode(clean)
 
-    headers = {"Authorization": f"Bearer {key}", "Accept": "application/json"}
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Accept": "application/json",
+        "User-Agent": USER_AGENT,
+    }
     data = None
     if json_body is not None:
         data = json.dumps(json_body).encode("utf-8")
