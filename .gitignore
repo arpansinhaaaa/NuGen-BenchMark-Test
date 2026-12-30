@@ -15,6 +15,10 @@ node_modules/
 out/
 .vercel/
 
+# Local working docs (not published)
+BUILD_LOG.md
+PLAN.md
+
 # OS / editor
 .DS_Store
 *.swp
